@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>SL Sync Video</title>
+<style>
+  body, html { margin:0; padding:0; height:100%; background:black; display:flex; justify-content:center; align-items:center; }
+  video { width:100%; height:100%; object-fit:contain; }
+</style>
+</head>
+<body>
+
+<!-- Vervang VIDEO_URL door je eigen link -->
+<video id="slVideo" autoplay muted loop>
+  <source src="https://www.youtube.com/watch?v=Z0NIxY7svlM&t=8706s" type="video/mp4">
+  Je browser ondersteunt geen HTML5 video.
+</video>
+
+<script>
+  const video = document.getElementById('slVideo');
+
+  // Sync-optie: start op een centrale UNIX-tijd
+  const START_TIME = 1705635600; // Vervang door starttijd in seconden sinds epoch
+  const now = Math.floor(Date.now() / 1000);
+  let offset = now - START_TIME;
+  if(offset > 0) {
+    video.currentTime = offset % video.duration; // loop als het langer is
+  }
+
+  // Autoplay proberen indien nodig
+  video.play().catch(() => console.log('Autoplay geblokkeerd, bezoeker moet toestaan'));
+</script>
+
+</body>
+</html>
